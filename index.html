@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قطرة | نقاط توزيع المياه</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="map.css">
+</head>
+<body>
+<header class="navbar">
+    <h1>💧 قطرة</h1>
+    <button class="login-btn" onclick="window.location.href='login.html'">تسجيل الدخول</button>
+</header>
+<div class="hero">
+    <h2>نقاط توزيع المياه في قطاع غزة</h2>
+    <p>ابحث عن نقاط توزيع المياه حسب المحافظة والمنطقة والموقع التفصيلي، وتعرف على مواعيد التوزيع وحالتها على الخريطة.</p>
+    <button class="show-btn">عرض نقاط المياه</button>
+</div>
+<section class="water-section">
+    <h2>نقاط توزيع المياه</h2>
+    <p class="demo-notice" role="note">مشروع جامعي — بيانات تجريبية، وليست مواقع مياه أو معلومات توفر مؤكدة. لا تعتمدي عليها للوصول إلى المياه فعلياً.</p>
+    <div class="search-box">
+        <div class="filter-field"><label for="governorateSelect">المحافظة</label><select id="governorateSelect"><option value="all">جميع المحافظات</option></select></div>
+        <div class="filter-field"><label for="areaSelect">المنطقة</label><select id="areaSelect"><option value="all">جميع المناطق</option></select></div>
+        <div class="filter-field"><label for="neighborhoodSelect">الموقع التفصيلي</label><select id="neighborhoodSelect"><option value="all">جميع المواقع التفصيلية</option></select></div>
+        <div class="filter-field"><label for="typeSelect">نوع المياه</label><select id="typeSelect">
+            <option value="all">جميع أنواع المياه</option><option value="مياه شرب">مياه شرب</option><option value="مياه استخدام">مياه استخدام منزلي</option>
+        </select></div>
+        <div class="filter-field"><label for="statusSelect">حالة المياه</label><select id="statusSelect">
+            <option value="all">جميع الحالات</option><option value="scheduled">لم يحن الموعد</option><option value="soon">قريباً</option><option value="available">متوفرة</option><option value="ended">انتهى الموعد</option><option value="empty">نفدت المياه</option><option value="nothing">لن تأتي اليوم</option>
+        </select></div>
+        <div class="filter-actions"><button id="searchBtn" type="button">بحث</button><button id="resetBtn" type="button">إعادة تعيين</button></div>
+    </div>
+    <p id="resultsCount" role="status" aria-live="polite"></p>
+    <p id="loadError" role="alert" hidden></p>
+    <button id="retryBtn" type="button" hidden>إعادة المحاولة</button>
+    <p id="legacyNotice" class="subtle-note" hidden>بعض السجلات القديمة لا تحتوي على محافظة أو موقع تفصيلي أو تاريخ للتوزيع. تعرض حالتها المسجلة فقط حتى يتم تحديثها من الخادم.</p>
+    <p id="lastUpdated" class="subtle-note" aria-live="off"></p>
+    <section class="map-section" aria-labelledby="mapTitle">
+        <h3 id="mapTitle">خريطة المناطق ونقاط التوزيع</h3>
+        <p class="subtle-note">الدوائر المتقطعة تشير إلى المنطقة بصورة تقريبية فقط، وليست مواقع توزيع مياه. العلامات الملونة تمثل إحداثيات اختارها المسؤول، وتظل ضمن البيانات التجريبية.</p>
+        <div id="waterMap" class="qatra-map" aria-label="خريطة نقاط توزيع المياه"></div>
+        <p id="mapMessage" class="subtle-note" role="status"></p>
+        <div class="map-legend">
+            <span><i class="map-dot approximate"></i>موقع منطقة تقريبي</span>
+            <span><i class="map-dot available"></i>متوفرة</span>
+            <span><i class="map-dot soon"></i>قريباً</span>
+            <span><i class="map-dot scheduled"></i>لم يحن الموعد</span>
+            <span><i class="map-dot ended"></i>انتهى الموعد</span>
+            <span><i class="map-dot empty"></i>نفدت المياه</span>
+            <span><i class="map-dot nothing"></i>لن تأتي اليوم</span>
+        </div>
+    </section>
+    <p id="noResults" hidden>لا توجد نقاط مياه مطابقة للبحث.</p>
+    <div class="water-cards" id="cardsContainer"></div>
+</section>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="data.js"></script>
+<script src="map.js"></script>
+<script src="api.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
