@@ -1,60 +1,52 @@
-> **V2.1 update:** locally use the local API automatically; the database must be migrated with the matching Backend V2.1. The hierarchy is governorate → area → detailed location (the existing neighborhood key now stores the detail). The new location_precision field is required in the API contract for writes. Approximate areas are grouped with dashed neutral markers; coordinates selected by an admin have a separate visual treatment, neither is verified water availability. Unknown locations may remain unplotted. See the Arabic setup guide in the package.
+# قطرة — شبكة الأمل | Frontend V3.0
 
-# Qatra Frontend V2.1 — Geographic hierarchy and map precision
+نسخة الواجهات النهائية للتسليم (تحديث تصميمي للنسخة 2.1). مبنية باستخدام HTML وCSS وJavaScript التقليدية، دون حاجة إلى npm أو أمر build. تحتفظ بجميع مسارات الـ API وطريقة تسجيل الدخول والحقول من Backend V2.1.
 
-This is an incremental update of the GitHub-ready Qatra frontend. It preserves the HTML/CSS/JavaScript workflow, login, existing API base URL, and CRUD functionality. No backend changes or production writes were made by delivering this archive.
+## التشغيل محلياً
 
-## Run the frontend locally
+1. فكّي ضغط الملف وافتحي مجلد Qatra_Frontend_V3 في VS Code.
+2. شغّلي آخر نسخة Backend V2.1 التي عملتم عليها من قبل، مع قاعدة بياناتكم المحلية (لا تستبدلي قاعدة البيانات).
+   `python -m uvicorn app.main:app --reload`
+3. افتحي ملف index.html باستخدام Live Server. استخدمي نفس عنوان localhost أو 127.0.0.1.
+4. تظهر النقاط عندما يستجيب الخادم. سجّلي الدخول باستخدام حساب المسؤول في قاعدة البيانات، ولا تضعي كلمة المرور في GitHub.
 
-1. Unzip into a new folder (do not delete V1).
-2. Open the folder in VS Code, then open **index.html** using Live Server.
-3. With a network connection, the homepage fetches the existing API records. The map displays only coordinates supplied by the backend.
-4. Log in using the test account supplied privately by the backend developer. Do not publish passwords.
-5. The old Qatra.html path redirects to index.html.
+## رفع النسخة على GitHub
 
-## What's new
+1. افتحي المستودع الموجود للواجهة:
+   https://github.com/muhaisenmarah-pixel/Qatra-frontend
+2. اختر Add file → Upload files.
+3. حددي جميع الملفات **داخل** مجلد Qatra_Frontend_V3 (بما فيها الصورة والخطوط وملف ترخيص الخط).
+4. ارفعيها مباشرة في المجلد الرئيسي للمستودع بحيث يكون index.html في الجذر، وليس ملف ZIP أو مجلد إضافي.
+5. تأكدي من ظهور جميع الملفات ثم اضغطي Commit changes برسالة مثل: Update Qatra Frontend to V3.0.
+6. أرسلي رابط المستودع للطالبة الثالثة لتحديث استضافة Netlify. لا حاجة إلى build command؛ publish directory هو المجلد الذي يحتوي index.html.
 
-- Filters for governorate, area/camp, neighborhood, water type and effective status; geographic options come from returned records instead of invented neighborhoods.
-- Interactive Leaflet 1.9.4 map using OpenStreetMap tiles and attribution. Cards open their corresponding marker, and the dashboard has a click-to-select location picker. Requires internet access to the Leaflet CDN and tile server. See https://operations.osmfoundation.org/policies/tiles/.
-- Extended form: governorate, neighborhood, address, distribution date, duration, latitude, longitude and manual status override.
-- Refresh from the API every 30 seconds while the tab is visible. The frontend renders the server-calculated effective status and stats, without inventing them from incomplete legacy data. Failed refreshes are labeled stale.
-- Old records remain visible in a list. Coordinates are not generated arbitrarily; records without coordinates have no marker. All displayed records are labeled as academic demonstration data.
+**هذه الحزمة تحتوي على Frontend فقط.** لا تحتاجون تغيير الـ Backend بسبب التصميم. لكن يجب نشر Backend V2.1 المطابق (إن لم يكن منشوراً بعد) قبل تفعيل جميع حقول الجغرافيا والجدولة. لا ترفعي أي ملف قاعدة بيانات أو كلمات مرور أو ملفات بيئة.
 
-## Compatibility while the backend is being updated
+## What changed
 
-The deployed API URL remains https://qatra-backend-xp2m.onrender.com; on localhost or 127.0.0.1 the API is automatically http://127.0.0.1:8000. The frontend requests /openapi.json to determine whether POST and PUT both document the complete new payload.
+- Responsive Arabic RTL layout, locally hosted Noto Sans Arabic fonts, CSS drop brand mark and compressed illustrative water photograph.
+- Home: navigation, clear demo disclosure, server-derived summary cards, dependent geographic filters, status & water-type filters, refresh feedback, map fitting, point details and area-vs-selected coordinate distinction.
+- Login: redesigned page, show/hide password, loading/error feedback, existing username/password authentication.
+- Dashboard: responsive navigation, seven live status cards, status distribution bars from API statistics, searchable management cards, create/edit/delete form and map picker.
+- Existing 30-second refresh, server-produced effective statuses, API pagination, session token, and contract checking retained. No invented water availability or directions to an unverified distribution site.
 
-- Legacy contract: existing fields and CRUD remain available. New form fields are disabled; clicking the map is preview-only and does not save coordinates. 
-- Complete V2 contract: all new fields are enabled; entering the schedule and detailed location is required for new writes, but unknown coordinates can remain blank (including edits migrating an older record).
-- Unknown/partial contract or failed schema request: existing points remain readable, but write operations are disabled to prevent silently dropping new fields. The user can retry with the refresh button.
+## Integration and compatibility
 
-## Proposed API contract to agree with Student 2
+- Local base URL: http://127.0.0.1:8000 (when frontend hostname is localhost or 127.0.0.1).
+- Public base URL: https://qatra-backend-xp2m.onrender.com (all other hostnames).
+- If the deployed backend URL changes, update BASE_URL in api.js.
+- GET /api/water-points returns {items,total,limit,offset}; GET /api/water-points/stats returns status counts.
+- POST /api/auth/login receives username/password as application/x-www-form-urlencoded. Authenticated writes use Bearer tokens.
+- The UI tests the /openapi.json POST and PUT schemas. The complete V2.1 fields (governorate, neighborhood, address, latitude, longitude, distribution_date, duration, status_override, is_demo, location_precision) must be supported. Legacy full basic contracts allow basic edits only. Unconfirmed or incomplete contracts disable writes to avoid losing fields.
+- Public users see demo records only as demo information; status uses effective_status from the server when available. The backend determines the schedule in Asia/Gaza: scheduled until ten minutes before, soon before start, available during the slot, ended after the slot, empty for a depletion report, nothing for cancellation. No fabricated precise coordinates or availability.
+- Map uses Leaflet 1.9.4 and OpenStreetMap online tiles with attribution. Area references are approximate, selected coordinates are not field-verified; missing coordinates stay off the map. Internet is needed for the map tiles and CDN. The project does not guide people to actual water sites.
 
-Preserve existing endpoints and JSON keys. POST /api/water-points and PUT /api/water-points/{point_id} must document and accept:
-- name, area, time (HH:mm), type, status (legacy compatibility: "soon" for automatic scheduling, or a legacy override).
-- governorate (string), neighborhood (string), address (string).
-- latitude and longitude (numbers; nullable on old records; real or explicitly demonstration coordinates only).
-- distribution_date (YYYY-MM-DD, nullable on old records).
-- duration (integer minutes; default 20), status_override (nullable; available, empty, nothing).
-- is_demo (boolean; true for newly added academic test records).
-- location_precision: unknown, area, or selected; never treats selected as field-verified.
+## Verification
 
-GET list returns {items, total, limit, offset}; V2 items should contain those fields, id, updated_at if available, and the computed effective_status (preferred) or computed status. Return the saved record fields for POST and PUT. Keep the original "status" writable if required for backward compatibility; it must NOT override schedule logic when status_override is null and a schedule exists.
+Passed JavaScript syntax checks and HTML ID/label/local asset validation. The simulated DOM/API regression suite passed, including old and new API contracts, filtering, pagination, refresh failure, map picker, authentication, writes, stats, and new dashboard search/summary/password controls. Also tested the V3 frontend JavaScript against a real local FastAPI V2.1 server and a separate test SQLite database: 50 seeded records, geographic filters, login failure/success, coordinates, create/update/delete, stats and logout. The eight backend regression tests also passed.
 
-The backend should calculate effective status on reads and use it consistently for status filtering and stats:
-- before date/time minus 10 minutes: scheduled
-- from 10 minutes before up to (not including) start: soon
-- from start up to (not including) start + duration: available (scheduled availability, not confirmed supply)
-- at or after start + duration: ended
-- empty only if reported depleted; nothing if cancelled/no distribution planned.
-- Manual overrides should apply to the particular distribution schedule and reset/expire when that schedule changes or ends, so availability does not stay active indefinitely.
-- Use timezone Asia/Gaza and date/time with proper timezone handling. Preserve old static status for records missing a date, rather than making up a date.
-- /api/water-points/stats returns total, available, soon, scheduled, ended, empty, nothing, calculated using the same effective status. For compatibility, old missing stats are displayed as a dash.
+A graphical browser could not start in the testing environment; accurate visual rendering, mobile layout, the external Leaflet CDN and live map tiles need a final browser check. No production data was changed and this package does not deploy the site automatically. Verify HTTPS, CORS and both deployed services before handing in the final project.
 
-Student 2 must migrate the persistent database safely, update API models and implement this server-side calculation (not just store the status from the form). Verify CORS allows the frontend origin and Authorization header where necessary. Test transitions at exact minute boundaries, expired schedules, date changes, time zones, and write authorization. Do not publish unverified real-world water distribution information.
+## Assets
 
-## Verification and deployment
-
-All local JavaScript files passed syntax checks. A simulated DOM/API integration test verifies both the legacy and proposed V2 contracts, filter combinations, no-marker behavior for old data, choosing coordinates, failure recovery, 30-second refresh, server status updates and CRUD request payloads. No live writes were made, and the real V2 API and actual browser map rendering are not yet verified.
-
-After Student 2 deploys the agreed API, test from Live Server using the real test account and a clearly marked test record. Verify the record's fields are persisted after refresh, map marker colors and status boundaries, then remove the test record if authorized. Only then publish the updated frontend to the existing GitHub repository and ask Student 3 to redeploy Netlify. No build command is necessary; publish the directory containing index.html.
+The water image is a generated illustrative image for the project, not documentation of a real distribution point. Noto Sans Arabic fonts are distributed with their license in FONT-LICENSE.txt.

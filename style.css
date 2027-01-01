@@ -1,346 +1,106 @@
-body {
-    background-color: #f0f9ff;
-    font-family: Arial, sans-serif;
-    text-align: center;
-    margin: 0;
-    padding: 20px;
-}
-
-h1 {
-    color: #0284c7;
-    font-size: 45px;
-}
-
-h2 {
-    color: #0c4a6e;
-    font-size: 30px;
-}
-
-p {
-    color: #64748b;
-    font-size: 18px;
-    line-height: 1.8;
-}
-
-button {
-    background-color: #0284c7;
-    color: white;
-    font-size: 18px;
-    padding: 15px 30px;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-button:hover {
-    background-color: #0369a1;
-}
-
-/* تصميم الشريط العلوي */
-
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    background-color: white;
-    padding: 15px 30px;
-    border-radius: 15px;
-
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-}
-
-/* تصميم شعار الموقع */
-
-.navbar h1 {
-    margin: 0;
-    font-size: 32px;
-}
-
-/* تصميم زر تسجيل الدخول */
-
-.login-btn {
-    background-color: white;
-    color: #0284c7;
-    border: 2px solid #0284c7;
-    padding: 10px 20px;
-    font-size: 16px;
-}
-
-.login-btn:hover {
-    background-color: #0284c7;
-    color: white;
-}
-
-/* تصميم القسم الرئيسي */
-
-.hero {
-    background-color: white;
-    max-width: 800px;
-    margin: 60px auto;
-    padding: 50px 30px;
-    border-radius: 20px;
-
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-}
-
-/* تصميم زر عرض نقاط المياه */
-
-.show-btn {
-    margin-top: 20px;
-}
-
-/* تصميم شاشات الهواتف */
-
-@media (max-width: 600px) {
-
-    body {
-        padding: 10px;
-    }
-
-    .navbar {
-        padding: 12px;
-    }
-
-    .navbar h1 {
-        font-size: 24px;
-    }
-
-    .login-btn {
-        font-size: 14px;
-        padding: 8px 12px;
-    }
-
-    .hero {
-        margin: 30px auto;
-        padding: 25px 15px;
-    }
-
-    h2 {
-        font-size: 23px;
-    }
-
-    p {
-        font-size: 16px;
-    }
-}
-/* قسم نقاط المياه */
-
-.water-section {
-    max-width: 1100px;
-    margin: 40px auto;
-}
-
-/* قسم البحث */
-
-.search-box {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    margin-bottom: 30px;
-}
-
-/* القائمة المنسدلة */
-
-select {
-    padding: 12px;
-    width: 250px;
-    max-width: 100%;
-    min-width: 0;
-    font-size: 17px;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    background-color: white;
-    color: #0c4a6e;
-    cursor: pointer;
-}
-
-/* ترتيب البطاقات */
-
-.water-cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-
-/* تصميم البطاقة الواحدة */
-
-.water-card {
-    background-color: white;
-    padding: 25px;
-    border-radius: 15px;
-    text-align: right;
-
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-
-    transition: 0.3s;
-}
-
-/* حركة البطاقة عند مرور الماوس */
-
-.water-card:hover {
-    transform: translateY(-5px);
-}
-
-/* عنوان البطاقة */
-
-.water-card h3 {
-    color: #0c4a6e;
-    font-size: 22px;
-    margin-top: 0;
-}
-
-/* النصوص داخل البطاقة */
-
-.water-card p {
-    font-size: 16px;
-}
-
-/* التصميم المشترك لحالات المياه */
-
-.status {
-    display: inline-block;
-    padding: 8px 16px;
-    border-radius: 20px;
-    font-weight: bold;
-    font-size: 15px;
-}
-
-/* المياه متوفرة */
-
-.available {
-    background-color: #dcfce7;
-    color: #15803d;
-}
-
-/* التوزيع قريباً */
-
-.upcoming {
-    background-color: #fef3c7;
-    color: #b45309;
-}
-
-/* نفدت المياه */
-
-.empty {
-    background-color: #fee2e2;
-    color: #b91c1c;
-}
-.nothing{
-    background-color: #afc0d8;
-    color: #020d14;
-
-}
-
-/* الشاشات المتوسطة */
-
-@media (max-width: 950px) {
-
-    .water-cards {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-}
-
-/* شاشات الهواتف */
-
-@media (max-width: 650px) {
-
-    .water-cards {
-        grid-template-columns: 1fr;
-    }
-
-    .search-box {
-        flex-direction: column;
-    }
-
-    select {
-        width: 100%;
-        box-sizing: border-box;
-    }
-
-}
-.status {
-    display: inline-block;
-    padding: 8px 16px;
-    border-radius: 20px;
-    font-size: 15px;
-    font-weight: bold;
-}
-
-.available {
-    background-color: #dcfce7;
-    color: #15803d;
-}
-
-.soon {
-    background-color: #fef3c7;
-    color: #b45309;
-}
-
-.empty {
-    background-color: #fee2e2;
-    color: #b91c1c;
-}
-
-/* =========================
-   Responsive Design
-   التصميم المتجاوب
-========================= */
-
-/* شاشات التابلت */
-
-@media (max-width: 992px) {
-
-    .water-cards {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-}
-
-/* شاشات الهواتف */
-
-@media (max-width: 600px) {
-
-    body {
-        padding: 10px;
-    }
-
-    .water-cards {
-        grid-template-columns: 1fr;
-        gap: 15px;
-    }
-
-    .water-card {
-        padding: 20px;
-    }
-
-    h1 {
-        font-size: 28px;
-    }
-
-    h2 {
-        font-size: 23px;
-    }
-
-    p {
-        font-size: 16px;
-    }
-
-    button {
-        font-size: 16px;
-        padding: 12px 20px;
-    }
-
-    select {
-        width: 100%;
-        max-width: 100%;
-        box-sizing: border-box;
-    }
-
-}
-/* رسائل حالة الاتصال وحماية البطاقات من النصوص الطويلة */
-#loadError { color: #b91c1c; }
-.water-card { min-width: 0; overflow-wrap: anywhere; }
-[hidden] { display: none !important; }
+@font-face{font-family:QatraArabic;src:url("qatra-arabic-regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:QatraArabic;src:url("qatra-arabic-bold.ttf") format("truetype");font-weight:700 900;font-display:swap}
+:root{--navy:#12354b;--ink:#143448;--muted:#566d7e;--blue:#087eaa;--blue-dark:#09658c;--aqua:#46d8cf;--bg:#f2f7f9;--surface:#fff;--line:#dce7ed;--shadow:0 5px 24px #163f5b0b;--radius:18px;--font:QatraArabic,"Segoe UI",Tahoma,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.8 var(--font);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,strong{font-weight:700}
+h2{font-size:25px;line-height:1.6}
+h3{font-size:20px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button,a,input,select{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+button,a{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #25b7d8;outline-offset:3px}
+[hidden]{display:none!important}
+.skip-link{position:fixed;top:10px;inset-inline-start:10px;background:#fff;color:var(--ink);padding:12px;transform:translateY(-200%);z-index:999;border-radius:8px}
+.skip-link:focus{transform:none}
+.navbar{background:#fff;border-bottom:1px solid var(--line)}
+.navbar-inner{max-width:1320px;margin:auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.brand{display:inline-flex;align-items:center;gap:12px;flex-shrink:0}
+.brand-mark{display:inline-block;position:relative;width:34px;height:34px;border-radius:55% 55% 55% 5%;transform:rotate(-45deg);background:linear-gradient(145deg,#10b9c1,#097ba7 70%);box-shadow:inset 0 3px 3px #ffffff38;flex-shrink:0;margin:4px 5px}
+.brand-mark::after{content:"";position:absolute;width:10px;height:15px;top:5px;left:5px;background:#b9fffa;border-radius:70%;opacity:.7}
+.brand-copy{display:flex;flex-direction:column;line-height:1.4}
+.brand-copy strong{font-size:25px;letter-spacing:-1px}
+.brand-copy small{font-size:11px;color:var(--muted)}
+.primary-nav{display:flex;gap:29px;align-items:center}
+.primary-nav a{font-size:14px;font-weight:700;color:var(--muted);padding:9px 0;border-bottom:2px solid transparent}
+.primary-nav a:hover,.primary-nav .nav-current{color:var(--blue-dark);border-color:var(--blue)}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;border:1px solid transparent;border-radius:10px;padding:10px 18px;min-height:44px;line-height:1.6;transition:background .15s,border-color .15s}
+.primary-button{background:var(--blue-dark);color:#fff}
+.primary-button:hover{background:#064c6c}
+.secondary-button{background:#fff;color:var(--blue-dark);border-color:#caddE7}
+.secondary-button:hover,.map-card-link:hover{background:#eaf6fa}
+.login-btn{background:#e8f4f7;color:#075d80;border-color:#d4eaf0;white-space:nowrap}
+.site-container{max-width:1320px;padding:28px 24px 56px;margin:auto}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:335px;overflow:hidden;background:var(--navy);color:#fff;border-radius:24px;position:relative;box-shadow:var(--shadow)}
+.hero-copy{padding:43px 46px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;z-index:1}
+.hero-eyebrow{color:#b5e9ed;font-size:13px;display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.hero-eyebrow span{width:9px;height:9px;background:var(--aqua);border-radius:50%}
+.hero h1{font-size:clamp(30px,4.2vw,53px);line-height:1.45;letter-spacing:-1.5px}
+.hero h1 span{color:#78e4db;display:block}
+.hero-description{color:#d7e8ed;max-width:500px;line-height:1.95;font-size:15px;margin:17px 0 24px}
+.hero .primary-button{background:#67ddd4;color:#10384b;border:0;min-height:48px;padding:12px 23px}
+.hero .primary-button:hover{background:#b1f1e8}
+.hero-visual{min-height:100%;background:linear-gradient(90deg,transparent 65%,#12354b 100%),url("water-hero.webp") center center/cover no-repeat,#234e64}
+.notice-icon{display:grid;place-items:center;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;border:1.5px solid currentColor;border-radius:50%;height:24px;width:24px;flex-shrink:0}
+.demo-notice{display:flex;align-items:flex-start;gap:11px;margin:18px 0 30px;padding:13px 16px;background:#fff8e9;border:1px solid #eedcbd;color:#81531b;border-radius:12px;font-size:12px;line-height:1.8}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 15px}
+.section-heading p{font-size:13px;color:var(--muted);margin-top:2px}
+.connection-state{display:inline-flex;align-items:center;gap:7px;flex-shrink:0;color:#526b79;background:#e8eff2;padding:6px 12px;border-radius:30px;font-size:12px;font-weight:700}
+.connection-state::before{content:"";width:8px;height:8px;background:#8499a4;border-radius:50%}
+.connection-state.connected{color:#116b55;background:#e3f5ed}.connection-state.connected::before{background:#209568}
+.connection-state.stale{color:#99561b;background:#fff0d9}.connection-state.stale::before{background:#d18b34}
+.summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.summary-card{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0;box-shadow:var(--shadow)}
+.summary-card p{font-size:13px;color:var(--muted);line-height:1.6}
+.summary-card strong{font:700 33px/1.2 var(--font);font-variant-numeric:tabular-nums;display:block;margin-top:4px}
+.stat-icon{width:45px;height:45px;display:inline-grid;place-items:center;flex-shrink:0;border-radius:12px;font-family:Arial,sans-serif;font-size:24px;font-weight:700}
+.icon-blue{color:#0877a7;background:#e2f2fb}.icon-green{color:#157c5a;background:#e2f6ed}.icon-amber{color:#aa710c;background:#fff1d6}.icon-slate{color:#526979;background:#e9eef2}
+.icon-purple{color:#6950a9;background:#f0eafd}.icon-red{color:#b64240;background:#fdeceb}
+.water-section{margin-top:37px}
+.panel{background:#fff;border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow)}
+.search-box{padding:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:5px;color:var(--ink)}
+input,select,textarea{display:block;width:100%;min-height:46px;min-width:0;border:1px solid #cddce4;border-radius:10px;padding:9px 12px;background:#fbfdfe;color:var(--ink);line-height:1.7;font-size:13px}
+input::placeholder{color:#708590}
+select{cursor:pointer}
+input[readonly]{background:#eef3f5;color:#4c6372}
+input:disabled,select:disabled{background:#eef1f2;cursor:not-allowed}
+.filter-actions{display:flex;gap:8px}.filter-actions>*{flex:1}
+.results-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 1px 12px;flex-wrap:wrap}
+#resultsCount{font-weight:700;font-size:14px}
+.subtle-note{color:var(--muted);font-size:12px;line-height:1.85}
+.loading-state{display:flex;align-items:center;gap:10px;color:var(--muted);padding:16px 0}
+.spinner{width:18px;height:18px;border:2px solid #d3e6ed;border-top-color:var(--blue);border-radius:50%;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.message{border:1px solid #d3e9e9;background:#eff9f7;color:#13695b;padding:12px 15px;border-radius:10px;margin:12px 0;font-size:13px;overflow-wrap:anywhere}
+.error-text,.message.error-text{background:#fff1ee;border-color:#f1c5be;color:#a43a31}
+.list-heading{margin-top:25px}
+.water-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.water-card,.point-card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0;overflow-wrap:anywhere;box-shadow:var(--shadow)}
+.water-card h3,.point-card h3{font-size:17px;margin:0 0 2px;color:var(--ink)}
+.water-card p,.point-card p{color:var(--muted);font-size:13px;line-height:1.75}
+.water-card .address,.point-card .address{font-size:12px;color:var(--muted)}
+.water-card .point-note,.point-card .point-note{font-size:11px;line-height:1.8;border-top:1px solid #e8eff2;padding-top:10px;margin-top:4px;color:#637988}
+.status{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;border-radius:30px;font-size:11px;font-weight:bold;padding:5px 10px;background:#e9eff2;color:#526979;order:-1;max-width:100%}
+.status::before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%;flex-shrink:0}
+.status.available{background:#e3f5ed;color:#136a4b}.status.soon{background:#fff0d8;color:#8a5905}.status.empty{background:#fdecea;color:#a83636}.status.nothing{background:#e9eef2;color:#4b6575}.status.scheduled{background:#e2effb;color:#245f9a}.status.ended{background:#eee7fa;color:#6443a2}.status.unknown{background:#eef2f4;color:#546774}
+.map-card-link,.secondary-action{width:100%;border:1px solid #c9e0e7;background:#f4fafb;color:#09658c;padding:9px 12px;border-radius:10px;font-weight:700;min-height:42px;font-size:12px;margin-top:auto}
+.empty-state{padding:28px;text-align:center;color:var(--muted)}
+.about-section{margin-top:35px;display:flex;align-items:center;gap:22px;padding:26px}
+.about-brand{display:grid;place-items:center;width:88px;height:88px;border-radius:20px;background:#e2f3f6;flex-shrink:0}
+.about-brand .brand-mark{width:45px;height:45px}
+.about-section h2{font-size:21px;margin-bottom:5px}
+.about-section p{color:var(--muted);font-size:13px;max-width:850px}
+.site-footer{border-top:1px solid var(--line);background:#fff}
+.footer-inner{max-width:1320px;margin:auto;padding:23px 24px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.footer-inner p,.footer-inner>a:last-child{font-size:12px;color:var(--muted)}
+.footer-inner>a:last-child{color:var(--blue-dark)}
+@media(max-width:1000px){.primary-nav{gap:16px}.navbar-inner{gap:15px}.hero-copy{padding:32px}.summary-card{gap:10px;padding:16px}.water-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:750px){html{scroll-padding-top:12px}.site-container{padding:18px 15px 35px}.navbar-inner{flex-wrap:wrap;gap:8px;padding:11px 15px}.primary-nav{order:3;width:100%;overflow:auto;justify-content:space-between;gap:12px;white-space:nowrap;padding:4px 0 0}.primary-nav a{font-size:12px}.brand-copy strong{font-size:22px}.login-btn{font-size:12px;padding:9px 12px}.hero{grid-template-columns:1fr;min-height:0}.hero-copy{padding:26px}.hero h1{font-size:36px}.hero-description{font-size:14px}.hero-visual{min-height:170px;background:linear-gradient(0deg,transparent 72%,#12354b 100%),url("water-hero.webp") center 53%/cover no-repeat,#234e64}.demo-notice{margin-bottom:22px}.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.summary-card{padding:12px;min-height:88px}.summary-card strong{font-size:27px}.summary-card p{font-size:11px}.stat-icon{width:36px;height:36px;font-size:19px;border-radius:9px}.section-heading{gap:10px}.section-heading h2{font-size:22px}.connection-state{font-size:10px;padding:5px 8px}.search-box{grid-template-columns:repeat(2,minmax(0,1fr));padding:15px;gap:12px}.filter-field:nth-child(3),.filter-actions{grid-column:1/-1}.water-section{margin-top:28px}.water-cards{gap:12px}.about-section{padding:18px;align-items:flex-start;gap:12px}.about-brand{width:53px;height:53px;border-radius:12px}.about-brand .brand-mark{width:28px;height:28px}.footer-inner{flex-wrap:wrap;padding:18px 15px}.footer-inner p{order:3;width:100%}}
+@media(max-width:480px){.water-cards{grid-template-columns:1fr}.hero-copy{padding:22px}.hero h1{font-size:34px}.list-heading{margin-top:20px}.summary-card{gap:8px}.summary-card .stat-icon{width:33px;height:33px}.summary-card p{font-size:10.5px}.section-heading p{font-size:12px}.search-box select{font-size:12px;padding:8px}.filter-actions .button{padding:9px}.about-section{display:block}.about-brand{margin-bottom:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition:none!important}}

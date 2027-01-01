@@ -122,9 +122,29 @@
         window.location.replace("login.html?expired=1");
         return true;
     }
+    function chart(stats) {
+        const container = $("statusChart");
+        const note = $("chartNote");
+        container.replaceChildren();
+        if (!stats) { note.textContent = "تعذر تحديث الرسم البياني."; return; }
+        note.textContent = "حالات جميع نقاط التوزيع بحسب آخر استجابة من الخادم.";
+        for (const key of ["available","soon","scheduled","ended","empty","nothing"]) {
+            const row = document.createElement("div"), label = document.createElement("span"),
+                track = document.createElement("div"), fill = document.createElement("div"), count = document.createElement("span");
+            row.className = "chart-row"; label.textContent = QatraData.labels[key];
+            track.className = "chart-track"; fill.className = "chart-fill"; count.className = "chart-count";
+            const known = Number.isInteger(stats[key]) && stats[key] >= 0;
+            count.textContent = known ? String(stats[key]) : "—";
+            const width = known && stats.total > 0 ? Math.max(0, Math.min(100, stats[key] / stats.total * 100)) : 0;
+            fill.setAttribute("style", "width:" + width + "%;background:" + QatraData.colors[key]);
+            track.appendChild(fill); row.appendChild(label); row.appendChild(track); row.appendChild(count); container.appendChild(row);
+        }
+    }
     function render(points) {
+        const text = $("managementSearch").value.trim().toLocaleLowerCase("ar");
+        const matched = text ? points.filter(point => [point.name, point.governorate, point.area, point.neighborhood, point.address, point.type].some(value => String(value || "").toLocaleLowerCase("ar").includes(text))) : points;
         const fragment = document.createDocumentFragment();
-        for (const point of points) {
+        for (const point of matched) {
             const card = document.createElement("div");
             card.className = "point-card";
             card.innerHTML = '<h3></h3><p class="area"></p><p class="address"></p><p class="time"></p><p class="type"></p><span class="status"></span><p class="point-note"></p><div class="card-actions"><button type="button" class="edit-btn">تعديل</button><button type="button" class="delete-btn">حذف</button></div>';
@@ -134,7 +154,8 @@
             fragment.appendChild(card);
         }
         pointsContainer.replaceChildren(fragment);
-        message($("pointsMessage"), points.length ? "عدد النقاط: " + points.length + " — تحديث كل 30 ثانية." : "لا توجد نقاط توزيع حالياً.");
+        message($("pointsMessage"), points.length ? "عرض " + matched.length + " من " + points.length + " نقطة — تحديث كل 30 ثانية." : "لا توجد نقاط توزيع حالياً.");
+        if (text && !matched.length) message($("pointsMessage"), "لا توجد نقاط تطابق البحث.");
     }
     async function loadDashboard(checkContract = false, silent = false) {
         setBusy(true);
@@ -152,6 +173,7 @@
             for (const [key, id] of Object.entries(statKeys)) {
                 $(id).textContent = Number.isInteger(stats[key]) ? stats[key] : "—";
             }
+            chart(stats);
             allPoints = points;
             suggestions();
             render(points);
@@ -159,6 +181,7 @@
         } catch (error) {
             ready = false;
             for (const id of Object.values(statKeys)) $(id).textContent = "—";
+            chart(null);
             message($("pointsMessage"), "تعذر تحديث البيانات. قد تكون القائمة المعروضة قديمة.", true);
             message($("dashboardMessage"), error.message + " اضغطي تحديث البيانات.", true);
             if (!contractChecked) showContract();
@@ -260,6 +283,7 @@
         message($("dashboardMessage"), refreshed ? "تم حذف النقطة." : "تم الحذف، لكن تعذر تحديث القائمة.");
     }
     cancel.addEventListener("click", () => { if (!busy) { resetForm(); message($("formMessage"), ""); } });
+    $("managementSearch").addEventListener("input", () => { if (ready && !busy) render(allPoints); });
     refresh.addEventListener("click", () => { if (!busy) loadDashboard(true); });
     $("logoutBtn").addEventListener("click", () => { QatraAPI.clearSession(); window.location.replace("login.html"); });
     window.addEventListener("pageshow", event => {

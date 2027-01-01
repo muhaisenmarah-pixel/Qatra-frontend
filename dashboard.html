@@ -5,47 +5,66 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>قطرة | لوحة التحكم</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="dashboard.css">
     <link rel="stylesheet" href="map.css">
 </head>
-<body>
-<header class="navbar">
-    <h1>💧 قطرة</h1>
-    <button id="logoutBtn" type="button">تسجيل الخروج</button>
-</header>
+<body class="dashboard-page">
+<a class="skip-link" href="#overview">انتقل إلى المحتوى الرئيسي</a>
+<div class="dashboard-shell">
+<aside class="dashboard-sidebar">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span class="brand-copy"><strong>قطرة</strong><small>شبكة الأمل</small></span></a>
+    <nav aria-label="أقسام لوحة التحكم">
+        <a href="#overview"><span aria-hidden="true">▦</span> نظرة عامة</a>
+        <a href="#management"><span aria-hidden="true">≡</span> إدارة النقاط</a>
+        <a href="#point-form"><span aria-hidden="true">＋</span> إضافة نقطة</a>
+        <a href="index.html"><span aria-hidden="true">↗</span> عرض الموقع</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="sidebar-caption">لوحة إدارة المشروع</span><button id="logoutBtn" type="button" class="button secondary-button">تسجيل الخروج ↪</button></div>
+</aside>
 <main class="dashboard-container">
-    <h2>لوحة تحكم المسؤول</h2>
-    <p>إدارة ومتابعة نقاط توزيع المياه</p>
-    <p class="demo-notice">بيانات تجريبية لأغراض المشروع، وليست معلومات فعلية عن توفر المياه.</p>
-    <p id="dashboardMessage" role="status" aria-live="polite" hidden></p>
-    <section class="statistics">
-        <div class="stat-card"><h3>إجمالي النقاط</h3><span id="totalPoints">—</span></div>
-        <div class="stat-card"><h3>متوفرة</h3><span id="availablePoints">—</span></div>
-        <div class="stat-card"><h3>قريباً</h3><span id="soonPoints">—</span></div>
-        <div class="stat-card"><h3>لم يحن الموعد</h3><span id="scheduledPoints">—</span></div>
-        <div class="stat-card"><h3>انتهى الموعد</h3><span id="endedPoints">—</span></div>
-        <div class="stat-card"><h3>نفدت المياه</h3><span id="emptyPoints">—</span></div>
-        <div class="stat-card"><h3>لن تأتي اليوم</h3><span id="nothingPoints">—</span></div>
+    <header class="dashboard-topbar"><div><p class="dashboard-context">إدارة قطرة</p><h1>لوحة التحكم</h1><p class="subtle-note">إدارة ومتابعة نقاط توزيع المياه.</p></div><a class="button primary-button" href="#point-form">＋ إضافة نقطة</a></header>
+    <p class="demo-notice"><span class="notice-icon" aria-hidden="true">!</span><span>بيانات تجريبية لأغراض المشروع، وليست معلومات فعلية عن توفر المياه.</span></p>
+    <p id="dashboardMessage" class="message" role="status" aria-live="polite" hidden></p>
+    <section id="overview" aria-labelledby="overviewTitle">
+        <div class="section-heading"><div><h2 id="overviewTitle">نظرة عامة</h2><p>إحصائيات من قاعدة البيانات</p></div><button id="refreshBtn" class="button secondary-button" type="button">↻ تحديث البيانات</button></div>
+        <div class="statistics">
+            <div class="stat-card"><span class="stat-icon icon-blue" aria-hidden="true">⌖</span><div><h3>إجمالي النقاط</h3><span id="totalPoints">—</span></div></div>
+            <div class="stat-card"><span class="stat-icon icon-green" aria-hidden="true">✓</span><div><h3>متوفرة</h3><span id="availablePoints">—</span></div></div>
+            <div class="stat-card"><span class="stat-icon icon-amber" aria-hidden="true">◷</span><div><h3>قريباً</h3><span id="soonPoints">—</span></div></div>
+            <div class="stat-card"><span class="stat-icon icon-blue" aria-hidden="true">◴</span><div><h3>لم يحن الموعد</h3><span id="scheduledPoints">—</span></div></div>
+            <div class="stat-card"><span class="stat-icon icon-purple" aria-hidden="true">▣</span><div><h3>انتهى الموعد</h3><span id="endedPoints">—</span></div></div>
+            <div class="stat-card"><span class="stat-icon icon-red" aria-hidden="true">−</span><div><h3>نفدت المياه</h3><span id="emptyPoints">—</span></div></div>
+            <div class="stat-card"><span class="stat-icon icon-slate" aria-hidden="true">×</span><div><h3>لن تأتي اليوم</h3><span id="nothingPoints">—</span></div></div>
+        </div>
+        <section class="panel chart-panel" aria-labelledby="chartTitle"><h3 id="chartTitle">توزيع الحالات</h3><p id="chartNote" class="subtle-note">يظهر الرسم بعد تحميل البيانات.</p><div id="statusChart" class="status-chart"></div></section>
     </section>
-    <section class="form-section">
+    <section class="management-section panel" id="management" aria-labelledby="managementTitle">
+        <div class="section-heading"><div><h2 id="managementTitle">إدارة نقاط التوزيع</h2><p id="pointsMessage" role="status" aria-live="polite"></p></div><a class="button secondary-button" href="#point-form">＋ نقطة جديدة</a></div>
+        <label for="managementSearch">بحث في النقاط</label>
+        <input id="managementSearch" class="management-search" type="search" placeholder="ابحث بالاسم أو المنطقة أو الموقع التفصيلي">
+        <div id="pointsContainer" class="management-list"></div>
+    </section>
+    <section class="form-section panel" id="point-form" aria-labelledby="formTitle">
         <h2 id="formTitle">إضافة نقطة توزيع جديدة</h2>
-        <p id="contractNotice" class="subtle-note" role="status">جارٍ التحقق من إصدار الخادم…</p>
+        <p id="contractNotice" class="message subtle-note" role="status">جارٍ التحقق من إصدار الخادم…</p>
         <form id="waterForm">
-            <label for="pointName">اسم نقطة التوزيع</label>
-            <input type="text" id="pointName" minlength="2" maxlength="120" placeholder="أدخل اسم النقطة" required>
-                <label for="pointGovernorate">المحافظة</label>
+            <div class="form-grid">            <div class="form-field"><label for="pointName">اسم نقطة التوزيع</label>
+            <input type="text" id="pointName" minlength="2" maxlength="120" placeholder="أدخل اسم النقطة" required></div>
+                <div class="form-field"><label for="pointGovernorate">المحافظة</label>
                 <select id="pointGovernorate" required>
                     <option value="">اختر المحافظة</option><option value="شمال غزة">شمال غزة</option><option value="غزة">غزة</option><option value="دير البلح">دير البلح</option><option value="خان يونس">خان يونس</option><option value="رفح">رفح</option>
-                </select>
-            <label for="pointArea">المنطقة</label>
+                </select></div>
+            <div class="form-field"><label for="pointArea">المنطقة</label>
             <input type="text" id="pointArea" maxlength="80" minlength="2" list="areaOptions" placeholder="مثال: تل الهوا أو الرمال" required>
-            <datalist id="areaOptions"></datalist>
-            <label for="pointTime">موعد التوزيع (بتوقيت غزة)</label>
-            <input type="time" id="pointTime" required>
-            <label for="waterType">نوع المياه</label>
+            <datalist id="areaOptions"></datalist></div>
+            <div class="form-field"><label for="pointTime">موعد التوزيع (بتوقيت غزة)</label>
+            <input type="time" id="pointTime" required></div>
+            <div class="form-field"><label for="waterType">نوع المياه</label>
             <select id="waterType" required>
                 <option value="">اختر نوع المياه</option><option value="مياه شرب">مياه شرب</option><option value="مياه استخدام">مياه استخدام منزلي</option>
-            </select>
+            </select></div>
+</div>
             <div id="legacyStatus">
                 <label for="pointStatus">الحالة المسجلة (الإصدار السابق)</label>
                 <select id="pointStatus" required>
@@ -79,20 +98,15 @@
                 <p id="mapPickerNotice" class="subtle-note">اختاري إحداثيات الموقع على الخريطة بالتكبير ثم النقر. المواقع التجريبية المعروضة حالياً تقريبية. لا تسجلي إحداثيات فعلية إلا بعد التحقق الميداني وبإذن الجهة المسؤولة.</p>
                 <div id="locationMap" class="qatra-map" aria-label="خريطة اختيار موقع نقطة التوزيع"></div>
                 <p id="locationPrecisionNotice" class="subtle-note" role="status"></p>
-                <button id="clearLocationBtn" type="button" class="secondary-action">مسح الموقع</button>
+                <button id="clearLocationBtn" type="button" class="button secondary-button">مسح الموقع</button>
             </section>
-            <button type="submit" id="saveBtn" disabled>إضافة نقطة توزيع</button>
-            <button type="button" id="cancelEditBtn" hidden>إلغاء التعديل</button>
-            <p id="formMessage" role="status" aria-live="polite" hidden></p>
+            <div class="form-actions"><button type="submit" class="button primary-button" id="saveBtn" disabled>إضافة نقطة توزيع</button>
+            <button type="button" class="button secondary-button" id="cancelEditBtn" hidden>إلغاء التعديل</button></div>
+            <p id="formMessage" class="message" role="status" aria-live="polite" hidden></p>
         </form>
     </section>
-    <section class="management-section">
-        <h2>إدارة نقاط التوزيع</h2>
-        <p id="pointsMessage" role="status" aria-live="polite"></p>
-        <button id="refreshBtn" type="button">تحديث البيانات</button>
-        <div id="pointsContainer"></div>
-    </section>
 </main>
+</div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="data.js"></script>
 <script src="map.js"></script>

@@ -49,11 +49,12 @@ const QatraMap = (() => {
     }
     function viewer(container, notice) {
         const map = start(container, notice);
-        if (!map) return { show: () => {}, focus: () => {} };
+        if (!map) return { available: false, show: () => {}, focus: () => {} };
         const group = L.layerGroup().addTo(map);
         const markers = new Map();
         let lastSignature = "";
         return {
+            available: true,
             show(points, fit = false) {
                 const located = points.filter(p => QatraData.coordinates(p));
                 const areas = new Map();

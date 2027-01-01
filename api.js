@@ -136,7 +136,7 @@ const QatraAPI = (() => {
     function fillPointCard(card, point) {
         card.querySelector("h3").textContent = point.name;
         card.querySelector(".area").textContent = "📍 " + QatraData.locationText(point);
-        card.querySelector(".time").textContent = "🕐 " + QatraData.timeText(point);
+        card.querySelector(".time").textContent = "◷ " + QatraData.timeText(point) + (point.distribution_date && Number.isInteger(point.duration) ? " · " + point.duration + " دقيقة" : "");
         card.querySelector(".type").textContent = "💧 " + QatraData.typeLabel(point.type);
         const address = card.querySelector(".address");
         if (address) {

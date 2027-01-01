@@ -2,60 +2,88 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102f45">
+    <meta name="description" content="قطرة — نموذج جامعي لاستكشاف نقاط توزيع المياه ومواعيدها في قطاع غزة.">
     <title>قطرة | نقاط توزيع المياه</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="map.css">
 </head>
-<body>
+<body class="public-page">
+<a class="skip-link" href="#water-points">انتقل إلى نقاط المياه</a>
 <header class="navbar">
-    <h1>💧 قطرة</h1>
-    <button class="login-btn" onclick="window.location.href='login.html'">تسجيل الدخول</button>
-</header>
-<div class="hero">
-    <h2>نقاط توزيع المياه في قطاع غزة</h2>
-    <p>ابحث عن نقاط توزيع المياه حسب المحافظة والمنطقة والموقع التفصيلي، وتعرف على مواعيد التوزيع وحالتها على الخريطة.</p>
-    <button class="show-btn">عرض نقاط المياه</button>
-</div>
-<section class="water-section">
-    <h2>نقاط توزيع المياه</h2>
-    <p class="demo-notice" role="note">مشروع جامعي — بيانات تجريبية، وليست مواقع مياه أو معلومات توفر مؤكدة. لا تعتمدي عليها للوصول إلى المياه فعلياً.</p>
-    <div class="search-box">
-        <div class="filter-field"><label for="governorateSelect">المحافظة</label><select id="governorateSelect"><option value="all">جميع المحافظات</option></select></div>
-        <div class="filter-field"><label for="areaSelect">المنطقة</label><select id="areaSelect"><option value="all">جميع المناطق</option></select></div>
-        <div class="filter-field"><label for="neighborhoodSelect">الموقع التفصيلي</label><select id="neighborhoodSelect"><option value="all">جميع المواقع التفصيلية</option></select></div>
-        <div class="filter-field"><label for="typeSelect">نوع المياه</label><select id="typeSelect">
-            <option value="all">جميع أنواع المياه</option><option value="مياه شرب">مياه شرب</option><option value="مياه استخدام">مياه استخدام منزلي</option>
-        </select></div>
-        <div class="filter-field"><label for="statusSelect">حالة المياه</label><select id="statusSelect">
-            <option value="all">جميع الحالات</option><option value="scheduled">لم يحن الموعد</option><option value="soon">قريباً</option><option value="available">متوفرة</option><option value="ended">انتهى الموعد</option><option value="empty">نفدت المياه</option><option value="nothing">لن تأتي اليوم</option>
-        </select></div>
-        <div class="filter-actions"><button id="searchBtn" type="button">بحث</button><button id="resetBtn" type="button">إعادة تعيين</button></div>
+    <div class="navbar-inner">
+        <a class="brand" href="index.html" aria-label="قطرة، الرئيسية"><span class="brand-mark" aria-hidden="true"></span><span class="brand-copy"><strong>قطرة</strong><small>شبكة الأمل</small></span></a>
+        <nav class="primary-nav" aria-label="التنقل الرئيسي">
+            <a class="nav-current" href="index.html">الرئيسية</a>
+            <a href="#water-points">نقاط المياه</a>
+            <a href="#map-section">الخريطة</a>
+            <a href="#about">عن المشروع</a>
+        </nav>
+        <a class="button login-btn" href="login.html"><span aria-hidden="true">↪</span> دخول المسؤول</a>
     </div>
-    <p id="resultsCount" role="status" aria-live="polite"></p>
-    <p id="loadError" role="alert" hidden></p>
-    <button id="retryBtn" type="button" hidden>إعادة المحاولة</button>
-    <p id="legacyNotice" class="subtle-note" hidden>بعض السجلات القديمة لا تحتوي على محافظة أو موقع تفصيلي أو تاريخ للتوزيع. تعرض حالتها المسجلة فقط حتى يتم تحديثها من الخادم.</p>
-    <p id="lastUpdated" class="subtle-note" aria-live="off"></p>
-    <section class="map-section" aria-labelledby="mapTitle">
-        <h3 id="mapTitle">خريطة المناطق ونقاط التوزيع</h3>
-        <p class="subtle-note">الدوائر المتقطعة تشير إلى المنطقة بصورة تقريبية فقط، وليست مواقع توزيع مياه. العلامات الملونة تمثل إحداثيات اختارها المسؤول، وتظل ضمن البيانات التجريبية.</p>
-        <div id="waterMap" class="qatra-map" aria-label="خريطة نقاط توزيع المياه"></div>
-        <p id="mapMessage" class="subtle-note" role="status"></p>
-        <div class="map-legend">
-            <span><i class="map-dot approximate"></i>موقع منطقة تقريبي</span>
-            <span><i class="map-dot available"></i>متوفرة</span>
-            <span><i class="map-dot soon"></i>قريباً</span>
-            <span><i class="map-dot scheduled"></i>لم يحن الموعد</span>
-            <span><i class="map-dot ended"></i>انتهى الموعد</span>
-            <span><i class="map-dot empty"></i>نفدت المياه</span>
-            <span><i class="map-dot nothing"></i>لن تأتي اليوم</span>
+</header>
+<main class="site-container">
+    <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+            <p class="hero-eyebrow"><span aria-hidden="true"></span> نموذج جامعي · قطاع غزة</p>
+            <h1 id="hero-title">كل قطرة <span>تصنع فرقاً.</span></h1>
+            <p class="hero-description">استكشف نقاط توزيع المياه ومواعيدها في نموذج قطرة، وابحث حسب المحافظة والمنطقة وتابع حالة التوزيع على الخريطة.</p>
+            <button class="show-btn button primary-button" type="button">استكشف نقاط المياه <span aria-hidden="true">←</span></button>
+        </div>
+        <div class="hero-visual" role="img" aria-label="صورة توضيحية لمياه تتدفق إلى وعاء"></div>
+    </section>
+    <p class="demo-notice" role="note"><span class="notice-icon" aria-hidden="true">!</span><span><strong>تنبيه: بيانات تجريبية.</strong> هذه المنصة مشروع جامعي، وليست مصدراً مؤكداً لمواقع المياه أو مواعيد توفرها. لا تعتمد عليها للوصول إلى المياه فعلياً.</span></p>
+    <section class="overview" aria-labelledby="overview-title">
+        <div class="section-heading"><div><h2 id="overview-title">حالة التوزيع</h2><p>ملخص جميع السجلات التجريبية</p></div><span id="connectionState" class="connection-state" role="status">جارٍ الاتصال…</span></div>
+        <div class="summary-grid">
+            <article class="summary-card"><span class="stat-icon icon-blue" aria-hidden="true">⌖</span><div><p>إجمالي النقاط</p><strong id="homeTotal">—</strong></div></article>
+            <article class="summary-card"><span class="stat-icon icon-green" aria-hidden="true">✓</span><div><p>متوفرة حسب الحالة</p><strong id="homeAvailable">—</strong></div></article>
+            <article class="summary-card"><span class="stat-icon icon-amber" aria-hidden="true">◷</span><div><p>قريباً</p><strong id="homeSoon">—</strong></div></article>
+            <article class="summary-card"><span class="stat-icon icon-slate" aria-hidden="true">◴</span><div><p>باقي الحالات</p><strong id="homeOther">—</strong></div></article>
         </div>
     </section>
-    <p id="noResults" hidden>لا توجد نقاط مياه مطابقة للبحث.</p>
-    <div class="water-cards" id="cardsContainer"></div>
-</section>
+    <section class="water-section" id="water-points" aria-labelledby="water-title">
+        <div class="section-heading"><div><h2 id="water-title">استكشف نقاط التوزيع</h2><p>حدد الموقع أو حالة المياه لتضييق نتائج البحث.</p></div></div>
+        <div class="search-box panel">
+            <div class="filter-field"><label for="governorateSelect">المحافظة</label><select id="governorateSelect"><option value="all">جميع المحافظات</option></select></div>
+            <div class="filter-field"><label for="areaSelect">المنطقة</label><select id="areaSelect"><option value="all">جميع المناطق</option></select></div>
+            <div class="filter-field"><label for="neighborhoodSelect">الموقع التفصيلي</label><select id="neighborhoodSelect"><option value="all">جميع المواقع التفصيلية</option></select></div>
+            <div class="filter-field"><label for="typeSelect">نوع المياه</label><select id="typeSelect"><option value="all">جميع أنواع المياه</option><option value="مياه شرب">مياه شرب</option><option value="مياه استخدام">مياه استخدام منزلي</option></select></div>
+            <div class="filter-field"><label for="statusSelect">حالة المياه</label><select id="statusSelect"><option value="all">جميع الحالات</option><option value="scheduled">لم يحن الموعد</option><option value="soon">قريباً</option><option value="available">متوفرة</option><option value="ended">انتهى الموعد</option><option value="empty">نفدت المياه</option><option value="nothing">لن تأتي اليوم</option></select></div>
+            <div class="filter-actions"><button id="searchBtn" type="button" class="button primary-button">بحث <span aria-hidden="true">⌕</span></button><button id="resetBtn" type="button" class="button secondary-button">إعادة تعيين</button></div>
+        </div>
+        <div class="results-bar"><p id="resultsCount" role="status" aria-live="polite"></p><p id="lastUpdated" class="subtle-note" aria-live="off"></p></div>
+        <div id="loadingState" class="loading-state" role="status"><span class="spinner" aria-hidden="true"></span> جارٍ جلب بيانات نقاط المياه…</div>
+        <p id="loadError" class="message error-text" role="alert" hidden></p>
+        <button id="retryBtn" class="button secondary-button" type="button" hidden>إعادة المحاولة</button>
+        <p id="legacyNotice" class="subtle-note message" hidden>بعض السجلات القديمة لا تحتوي على محافظة أو موقع تفصيلي أو تاريخ للتوزيع. تعرض حالتها المسجلة فقط حتى يتم تحديثها من الخادم.</p>
+        <section class="map-section panel" id="map-section" aria-labelledby="mapTitle">
+            <div class="section-heading map-heading"><div><h3 id="mapTitle">خريطة المناطق ونقاط التوزيع</h3><p>مواقع تقريبية وتجريبية، وليست نقاط مياه مؤكدة.</p></div><button id="fitMapBtn" type="button" class="button secondary-button">عرض جميع النتائج</button></div>
+            <div id="waterMap" class="qatra-map" aria-label="خريطة نقاط توزيع المياه"></div>
+            <p id="mapMessage" class="subtle-note" role="status"></p>
+            <div class="map-legend">
+                <span><i class="map-dot approximate"></i>منطقة تقريبية</span>
+                <span><i class="map-dot available"></i>متوفرة</span>
+                <span><i class="map-dot soon"></i>قريباً</span>
+                <span><i class="map-dot scheduled"></i>لم يحن الموعد</span>
+                <span><i class="map-dot ended"></i>انتهى الموعد</span>
+                <span><i class="map-dot empty"></i>نفدت المياه</span>
+                <span><i class="map-dot nothing"></i>لن تأتي اليوم</span>
+            </div>
+            <p class="map-disclaimer">الدوائر المتقطعة تشير إلى المنطقة فقط؛ العلامات الملونة لإحداثيات اختارها المسؤول ولم تُتحقق ميدانياً.</p>
+        </section>
+        <div class="section-heading list-heading"><div><h3>نتائج البحث</h3><p>الموقع والموعد والحالة من قاعدة البيانات.</p></div></div>
+        <p id="noResults" class="empty-state panel" hidden>لا توجد نقاط مياه مطابقة للبحث. جرّب تغيير الفلاتر.</p>
+        <div class="water-cards" id="cardsContainer" aria-label="نتائج نقاط التوزيع"></div>
+    </section>
+    <section id="about" class="about-section panel" aria-labelledby="about-title">
+        <div class="about-brand"><span class="brand-mark" aria-hidden="true"></span></div>
+        <div><h2 id="about-title">عن مشروع قطرة</h2><p>شبكة الأمل — قطرة، مشروع جامعي لمساق الحوسبة السحابية، يهدف إلى تنظيم معلومات توزيع المياه وإتاحتها في واجهة عربية سهلة الاستخدام. يختبر المشروع ربط واجهات الويب بخادم API وقاعدة بيانات.</p><p class="subtle-note">تُستخدم بيانات محاكاة لتوضيح فكرة المشروع، ولا تمثل خدمة ميدانية.</p></div>
+    </section>
+</main>
+<footer class="site-footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span class="brand-copy"><strong>قطرة</strong><small>شبكة الأمل</small></span></a><p>مشروع جامعي · الحوسبة السحابية</p><a href="#hero-title">العودة للأعلى ↑</a></div></footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="data.js"></script>
 <script src="map.js"></script>

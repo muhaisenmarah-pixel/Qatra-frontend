@@ -38,3 +38,11 @@ loginForm.addEventListener("submit", async event => {
         loginButton.textContent = "تسجيل الدخول";
     }
 });
+
+const togglePassword = document.getElementById("togglePassword");
+togglePassword.addEventListener("click", () => {
+    const show = passwordInput.type === "password";
+    passwordInput.type = show ? "text" : "password";
+    togglePassword.textContent = show ? "إخفاء" : "إظهار";
+    togglePassword.setAttribute("aria-pressed", String(show));
+});

@@ -3,7 +3,23 @@ const $ = id => document.getElementById(id);
 const filters = { governorate: $("governorateSelect"), area: $("areaSelect"), neighborhood: $("neighborhoodSelect"), type: $("typeSelect"), status: $("statusSelect") };
 const cards = $("cardsContainer");
 const mapView = QatraMap.viewer($("waterMap"), $("mapMessage"));
+$("fitMapBtn").disabled = mapView.available === false;
 let points = [], busy = false, loaded = false, stale = false;
+
+function updateOverview() {
+    const counts = {
+        homeTotal: points.length,
+        homeAvailable: points.filter(point => QatraData.status(point) === "available").length,
+        homeSoon: points.filter(point => QatraData.status(point) === "soon").length,
+        homeOther: points.filter(point => !["available","soon"].includes(QatraData.status(point))).length
+    };
+    for (const [id, value] of Object.entries(counts)) $(id).textContent = loaded ? value : "—";
+    const state = $("connectionState");
+    state.textContent = stale ? (loaded ? "بيانات آخر تحديث" : "تعذر الاتصال") : loaded ? "متصل بالخادم" : "جارٍ الاتصال…";
+    state.className = "connection-state" + (stale ? " stale" : loaded ? " connected" : "");
+    $("loadingState").hidden = loaded || stale;
+}
+
 document.querySelector(".show-btn").addEventListener("click", () => document.querySelector(".water-section").scrollIntoView({ behavior: "smooth" }));
 
 function selected() { return Object.fromEntries(Object.entries(filters).map(([key, select]) => [key, select.value])); }
@@ -19,13 +35,14 @@ function refreshGeography() {
 }
 function render(fit = false) {
     const matches = points.filter(p => QatraData.match(p, selected()));
+    updateOverview();
     const fragment = document.createDocumentFragment();
     for (const point of matches) {
         const card = document.createElement("div");
         card.className = "water-card";
         card.innerHTML = '<h3></h3><p class="area"></p><p class="address"></p><p class="time"></p><p class="type"></p><span class="status"></span><p class="point-note"></p>';
         QatraAPI.fillPointCard(card, point);
-        if (QatraData.coordinates(point)) {
+        if (QatraData.coordinates(point) && mapView.available !== false) {
             const button = document.createElement("button");
             button.className = "map-card-link";
             button.type = "button";
@@ -44,7 +61,7 @@ function render(fit = false) {
 async function load(initial = false) {
     if (busy) return;
     busy = true;
-    if (!loaded) $("resultsCount").textContent = "جارٍ تحميل نقاط المياه…";
+    if (!loaded) { stale = false; updateOverview(); $("resultsCount").textContent = "جارٍ تحميل نقاط المياه…"; }
     cards.setAttribute("aria-busy", "true");
     try {
         points = await QatraAPI.listPoints();
@@ -61,7 +78,7 @@ async function load(initial = false) {
         $("loadError").textContent = (loaded ? "تعذر تحديث البيانات؛ النتائج قديمة وغير مؤكدة. " : "") + error.message;
         $("retryBtn").hidden = false;
         if (loaded) render();
-        else { $("resultsCount").textContent = ""; $("noResults").hidden = true; }
+        else { updateOverview(); $("resultsCount").textContent = ""; $("noResults").hidden = true; }
     } finally {
         busy = false;
         cards.removeAttribute("aria-busy");
@@ -72,6 +89,7 @@ filters.area.addEventListener("change", () => { filters.neighborhood.value = "al
 for (const select of [filters.neighborhood, filters.type, filters.status]) select.addEventListener("change", () => render(true));
 $("searchBtn").addEventListener("click", () => { if (loaded) render(true); else load(true); });
 $("resetBtn").addEventListener("click", () => { Object.values(filters).forEach(select => select.value = "all"); refreshGeography(); if (loaded) render(true); else load(true); });
+$("fitMapBtn").addEventListener("click", () => mapView.show(points.filter(p => QatraData.match(p, selected())), true));
 $("retryBtn").addEventListener("click", () => load(!loaded));
 window.addEventListener("pageshow", event => { if (event.persisted) load(false); });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) load(false); });

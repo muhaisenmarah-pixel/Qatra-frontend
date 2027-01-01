@@ -1,92 +1,34 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102f45">
     <title>قطرة | تسجيل الدخول</title>
-
+    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="login.css">
 </head>
-
-<body>
-
-    <!-- حاوية تسجيل الدخول -->
-
-    <main class="login-container">
-
-        <h1>💧 قطرة</h1>
-
-        <h2>تسجيل الدخول</h2>
-
-        <p>تسجيل دخول المسؤول لإدارة نقاط المياه</p>
-
-        <!-- نموذج تسجيل الدخول -->
-
-        <form id="loginForm" method="post">
-
-            <!-- اسم المستخدم -->
-
-            <div class="input-group">
-
-                <label for="username">
-                    اسم المستخدم
-                </label>
-
-                <input type="text"
-                       id="username"
-                       name="username"
-                       placeholder="أدخل اسم المستخدم"
-                       autocomplete="username"
-                       required>
-
-            </div>
-
-            <!-- كلمة المرور -->
-
-            <div class="input-group">
-
-                <label for="password">
-                    كلمة المرور
-                </label>
-
-                <input type="password"
-                       id="password"
-                       name="password"
-                       placeholder="أدخل كلمة المرور"
-                       autocomplete="current-password"
-                       required>
-
-            </div>
-
-            <!-- رسالة الخطأ -->
-
-            <p id="errorMessage" role="alert" hidden>
-                اسم المستخدم أو كلمة المرور غير صحيحة
-            </p>
-
-            <!-- زر تسجيل الدخول -->
-
-            <button type="submit">
-                تسجيل الدخول
-            </button>
-
-        </form>
-
-        <!-- العودة للصفحة الرئيسية -->
-
-        <a href="index.html" class="back-link">
-            العودة إلى الصفحة الرئيسية
-        </a>
-
-    </main>
-
-    <script src="api.js"></script>
-    <script src="login.js"></script>
-
+<body class="login-page">
+<main class="login-shell">
+    <div class="login-content">
+        <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true"></span><span class="brand-copy"><strong>قطرة</strong><small>شبكة الأمل</small></span></a>
+        <div class="login-card">
+            <div class="login-heading"><span class="stat-icon icon-blue" aria-hidden="true">↪</span><h1>أهلاً بعودتك.</h1><p>سجّل دخولك لإدارة نقاط توزيع المياه.</p></div>
+            <form id="loginForm" method="post">
+                <div class="input-group"><label for="username">اسم المستخدم</label><input type="text" id="username" name="username" placeholder="أدخل اسم المستخدم" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+                <div class="input-group"><label for="password">كلمة المرور</label><div class="password-wrap"><input type="password" id="password" name="password" placeholder="أدخل كلمة المرور" autocomplete="current-password" required><button type="button" id="togglePassword" aria-controls="password" aria-pressed="false">إظهار</button></div></div>
+                <p id="errorMessage" class="message error-text" role="alert" hidden></p>
+                <button class="button primary-button submit-login" type="submit">تسجيل الدخول</button>
+            </form>
+            <a href="index.html" class="back-link">العودة إلى الصفحة الرئيسية <span aria-hidden="true">←</span></a>
+        </div>
+        <p class="login-footnote">حسابات المسؤولين فقط · مشروع جامعي</p>
+    </div>
+    <aside class="login-visual">
+        <div class="login-visual-copy"><p>شبكة الأمل</p><h2>كل قطرة تصنع فرقاً.</h2><p>إدارة معلومات التوزيع من مكان واحد.</p></div>
+    </aside>
+</main>
+<script src="api.js"></script>
+<script src="login.js"></script>
 </body>
-
 </html>
